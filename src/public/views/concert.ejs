@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Concerts</title>
+  </head>
+  <body>
+    <header>
+      <h1>Upcoming Concerts</h1>
+    </header>
+    <main>
+      <section id="concert-list">
+        <article class="concert">
+          <h2><%= concert.title %></h2>
+          <p><%= concert.date %></p>
+          <p><%= concert.venue %></p>
+          <p>Price: <%= concert.price %> USD</p>
+          <p>Time: <%= concert.time %></p>
+          <p>Description: <%= concert.description %></p>
+          <button>Buy <%= concert.price %></button>
+        </article>
+      </section>
+    </main>
+    <footer>
+      <p>&copy; 2024 Concerts Inc. All rights reserved.</p>
+    </footer>
+    <script type="text/javascript">
+      let addCartButton = document.querySelector('.concert button');
+      addCartButton.addEventListener('click', (event) => {
+        event.preventDefault();
+        let body = JSON.stringify({
+          id: '<%= concert.id %>',
+          title: '<%= concert.title %>',
+          venue: '<%= concert.venue %>',
+          date: '<%= concert.date %>',
+          time: '<%= concert.time %>',
+          description: '<%= concert.description %>',
+          price: '<%= concert.price %>',
+          currency: 'USD',
+        });
+        fetch('/cart', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: body,
+        })
+      }, false);
+    </script>
+  </body>
+</html>
